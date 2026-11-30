@@ -2,6 +2,14 @@
 
 **English** · [Português](README.pt-BR.md)
 
+[![CI](https://github.com/victorarthae/Prancheta/actions/workflows/ci.yml/badge.svg)](https://github.com/victorarthae/Prancheta/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/victorarthae/Prancheta)](https://github.com/victorarthae/Prancheta/releases/latest)
+[![Build provenance](https://img.shields.io/badge/build-provenance%20attested-2ea44f)](https://github.com/victorarthae/Prancheta/attestations)
+![macOS 14+](https://img.shields.io/badge/macOS-14%2B-blue)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
+![Prancheta: privacy-first clipboard history for macOS](docs/images/hero.png)
+
 A privacy-first clipboard history for macOS, in the spirit of Windows + V. It
 lives in the menu bar, keeps everything you copy (text, rich text, links,
 images and files) and, with a shortcut, opens a panel where you pick what goes
@@ -10,6 +18,11 @@ back to the clipboard and gets pasted right where your cursor is.
 What sets it apart: **it recognizes passwords, tokens and keys and never
 writes them to disk.** They stay in memory only, masked, and expire on their
 own. ("Prancheta" is Portuguese for "clipboard".)
+
+<p align="center">
+  <img src="docs/images/panel-light.png" width="400" alt="Prancheta panel in light mode, with a GitHub token and a database URL masked as in memory only">
+  <img src="docs/images/panel-dark.png" width="400" alt="Prancheta panel in dark mode">
+</p>
 
 ## Usage
 
@@ -243,6 +256,11 @@ Tests/PranchetaTests/     tests (swift test)
 scripts/make-icon.swift   generates the icon
 build.sh                  builds, signs and assembles the .app
 ```
+
+## Contributing
+
+Issues, translations and pull requests are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md)
+and the [changelog](CHANGELOG.md).
 
 ## License
 

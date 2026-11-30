@@ -2,10 +2,26 @@
 
 [English](README.md) · **Português**
 
+[![CI](https://github.com/victorarthae/Prancheta/actions/workflows/ci.yml/badge.svg)](https://github.com/victorarthae/Prancheta/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/victorarthae/Prancheta)](https://github.com/victorarthae/Prancheta/releases/latest)
+[![Build provenance](https://img.shields.io/badge/build-provenance%20attested-2ea44f)](https://github.com/victorarthae/Prancheta/attestations)
+![macOS 14+](https://img.shields.io/badge/macOS-14%2B-blue)
+[![Licença: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
+![Prancheta: histórico da área de transferência para macOS, feito para não vazar segredos](docs/images/hero.pt-BR.png)
+
 Histórico da área de transferência para macOS, no estilo do Windows + V. Fica
 na barra de menus, guarda tudo que você copia (texto, texto formatado, links,
 imagens e arquivos) e, com um atalho, abre um painel para escolher o que volta
 para a área de transferência e já colar onde o cursor está.
+
+O diferencial: **ele reconhece senhas, tokens e chaves e nunca grava esses
+itens em disco.** Eles ficam só na memória, mascarados, e expiram sozinhos.
+
+<p align="center">
+  <img src="docs/images/panel-light.pt-BR.png" width="400" alt="Painel do Prancheta no modo claro, com um token do GitHub e uma URL de banco mascarados como só na memória">
+  <img src="docs/images/panel-dark.pt-BR.png" width="400" alt="Painel do Prancheta no modo escuro">
+</p>
 
 ## Como usar
 
@@ -237,6 +253,11 @@ Tests/PranchetaTests/     testes (swift test)
 scripts/make-icon.swift   gera o ícone
 build.sh                  compila, assina e monta o .app
 ```
+
+## Contribuir
+
+Issues, traduções e pull requests são bem-vindos: veja o [CONTRIBUTING.md](CONTRIBUTING.md)
+(em inglês) e o [changelog](CHANGELOG.md).
 
 ## Licença
 

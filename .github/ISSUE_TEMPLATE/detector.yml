@@ -1,0 +1,25 @@
+name: Secret detector
+description: A secret that wasn't recognized, or normal text marked as a secret
+labels: [detector]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Never paste a real secret here.** Describe the format and give a fake example with the same shape
+        (same prefix, length and character set), for example `xyz_` followed by 32 random letters and digits.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Type of problem
+      options:
+        - A secret was saved to disk (not recognized)
+        - Normal text was treated as a secret
+    validations:
+      required: true
+  - type: textarea
+    id: format
+    attributes:
+      label: Format, with a fake example
+      description: Service or tool, prefix, length, characters, and the surrounding text if it matters (config line, command, URL).
+    validations:
+      required: true
