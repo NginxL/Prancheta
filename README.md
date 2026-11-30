@@ -123,6 +123,24 @@ Para revogar a permissão:
 tccutil reset Accessibility local.prancheta
 ```
 
+## Baixar
+
+A versão pronta fica em [Releases](https://github.com/victorarthae/Prancheta/releases).
+Ela é compilada pelo GitHub Actions a partir do código público da tag e
+publicada com um atestado de origem assinado, que liga o arquivo àquele commit.
+Antes de abrir, confira (com o [GitHub CLI](https://cli.github.com)):
+
+```bash
+gh attestation verify Prancheta-v1.0.0.zip --repo victorarthae/Prancheta
+shasum -a 256 -c SHA256SUMS.txt
+```
+
+O app é assinado localmente (ad-hoc, com hardened runtime), sem Developer ID
+nem notarização da Apple. Depois de descompactar e mover para /Applications,
+o macOS bloqueia a primeira abertura: vá em Ajustes do Sistema > Privacidade e
+Segurança e clique em Abrir Mesmo Assim. Se preferir não liberar um app de
+fora, compile você mesmo, como abaixo.
+
 ## Compilar e instalar
 
 Precisa só das Command Line Tools do Xcode (`xcode-select --install`).

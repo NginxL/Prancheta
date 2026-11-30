@@ -2,8 +2,10 @@
 
 ## Versão suportada
 
-Só a branch `main`. Não há binário publicado: o app é compilado e assinado na
-sua própria máquina com o `build.sh`.
+A branch `main` e a release mais recente. A release é compilada pelo GitHub
+Actions a partir da tag, com o mesmo `build.sh`, e sai com um atestado de
+origem assinado (`gh attestation verify`) e o SHA-256 do arquivo. Quem
+preferir pode compilar na própria máquina.
 
 ## Como reportar uma vulnerabilidade
 
@@ -52,3 +54,6 @@ O que ele não protege:
   do Time Machine, e apagar um item não é apagamento seguro.
 - **Extensões de gerenciador de senha no navegador**: não são reconhecidas
   pelo app de origem.
+- **Notarização da Apple**: o app não tem Developer ID nem notarização. A
+  confiança no binário baixado vem do atestado de origem e do código aberto,
+  e a primeira abertura precisa ser liberada à mão.
