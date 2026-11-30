@@ -63,12 +63,12 @@ final class HistoryStore: ObservableObject {
         // Uma instância por pasta de dados: duas gravando o mesmo índice perdem itens.
         lockFD = open(baseDir.appendingPathComponent(".lock").path, O_CREAT | O_RDWR | O_CLOEXEC | O_NOFOLLOW, 0o600)
         guard lockFD >= 0 else {
-            startupError = "Não deu para abrir a trava da pasta de dados: \(String(cString: strerror(errno)))."
+            startupError = String(localized: "Não deu para abrir a trava da pasta de dados: \(String(cString: strerror(errno))).")
             return
         }
         guard flock(lockFD, LOCK_EX | LOCK_NB) == 0 else {
             if errno != EWOULDBLOCK {
-                startupError = "Não deu para travar a pasta de dados: \(String(cString: strerror(errno)))."
+                startupError = String(localized: "Não deu para travar a pasta de dados: \(String(cString: strerror(errno))).")
             }
             return
         }
@@ -94,10 +94,10 @@ final class HistoryStore: ObservableObject {
 
     private static func privateDirProblem(_ url: URL) -> String? {
         var st = stat()
-        guard lstat(url.path, &st) == 0 else { return "Não deu para criar a pasta de dados \(url.path)." }
-        if (st.st_mode & S_IFMT) == S_IFLNK { return "A pasta de dados \(url.path) é um link simbólico. Por segurança, o Prancheta não usa pasta redirecionada." }
-        if (st.st_mode & S_IFMT) != S_IFDIR { return "\(url.path) existe e não é uma pasta." }
-        if st.st_uid != getuid() { return "A pasta de dados \(url.path) pertence a outro usuário." }
+        guard lstat(url.path, &st) == 0 else { return String(localized: "Não deu para criar a pasta de dados \(url.path).") }
+        if (st.st_mode & S_IFMT) == S_IFLNK { return String(localized: "A pasta de dados \(url.path) é um link simbólico. Por segurança, o Prancheta não usa pasta redirecionada.") }
+        if (st.st_mode & S_IFMT) != S_IFDIR { return String(localized: "\(url.path) existe e não é uma pasta.") }
+        if st.st_uid != getuid() { return String(localized: "A pasta de dados \(url.path) pertence a outro usuário.") }
         return nil
     }
 
@@ -151,13 +151,15 @@ final class HistoryStore: ObservableObject {
     /// tipo e o tamanho (dá para notar quando o conteúdo não tem cara de token).
     private static func conceal(_ item: inout ClipItem, text: String?) {
         item.preview = SecretDetector.mask(item.preview)
-        var parts = [item.secretKind ?? "segredo"]
+        // O tipo vem do detector em português e é traduzido na hora de mostrar.
+        let kind = item.secretKind ?? "segredo"
+        var parts = [Bundle.main.localizedString(forKey: kind, value: kind, table: nil)]
         if let text {
             let (lines, chars) = Pasteboard.measure(text)
-            if lines > 1 { parts.append("\(lines) linhas") }
-            parts.append(chars == 1 ? "1 caractere" : "\(chars) caracteres")
+            if lines > 1 { parts.append(String(localized: "\(lines) linhas")) }
+            parts.append(chars == 1 ? String(localized: "1 caractere") : String(localized: "\(chars.formatted()) caracteres"))
         }
-        parts.append("só na memória")
+        parts.append(String(localized: "só na memória"))
         item.detail = parts.joined(separator: " · ")
         item.hasRichText = false
     }

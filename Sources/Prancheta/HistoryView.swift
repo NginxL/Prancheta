@@ -121,15 +121,15 @@ struct HistoryView: View {
     }
 
     private var emptyTitle: String {
-        if !model.query.isEmpty { return "Nada encontrado" }
-        return model.pinnedOnly ? "Nenhum item fixado" : "Nada copiado ainda"
+        if !model.query.isEmpty { return String(localized: "Nada encontrado") }
+        return model.pinnedOnly ? String(localized: "Nenhum item fixado") : String(localized: "Nada copiado ainda")
     }
 
     private var emptySubtitle: String {
-        if !model.query.isEmpty { return "Nenhum item do histórico tem \"\(model.query)\"." }
+        if !model.query.isEmpty { return String(localized: "Nenhum item do histórico tem \"\(model.query)\".") }
         return model.pinnedOnly
-            ? "Use ⌘P ou o alfinete para manter um item, ele não sai nem com Limpar histórico."
-            : "Copie um texto, imagem ou arquivo e ele aparece aqui."
+            ? String(localized: "Use ⌘P ou o alfinete para manter um item, ele não sai nem com Limpar histórico.")
+            : String(localized: "Copie um texto, imagem ou arquivo e ele aparece aqui.")
     }
 
     private var footer: some View {
@@ -151,11 +151,11 @@ struct HistoryView: View {
                 Divider().opacity(0.5)
             }
             HStack(spacing: 12) {
-                hint("↩", model.willPaste ? "colar" : "copiar")
-                hint("⇧↩", "texto puro")
-                hint("⌘P", "fixar")
-                hint("⌘⌫", "apagar")
-                hint("⇥", "fixados")
+                hint("↩", model.willPaste ? String(localized: "colar") : String(localized: "copiar"))
+                hint("⇧↩", String(localized: "texto puro"))
+                hint("⌘P", String(localized: "fixar"))
+                hint("⌘⌫", String(localized: "apagar"))
+                hint("⇥", String(localized: "fixados"))
                 Spacer()
             }
             .padding(.horizontal, 14)
@@ -265,7 +265,7 @@ struct ClipRow: View {
                             .foregroundStyle(item.pinned ? Color.accentColor : Color.secondary)
                     }
                     .buttonStyle(.plain)
-                    .help(item.pinned ? "Desafixar (⌘P)" : "Fixar (⌘P)")
+                    .help(item.pinned ? String(localized: "Desafixar (⌘P)") : String(localized: "Fixar (⌘P)"))
                 }
                 if hovering {
                     Button {
@@ -275,7 +275,7 @@ struct ClipRow: View {
                             .foregroundStyle(.secondary)
                     }
                     .buttonStyle(.plain)
-                    .help(item.pinned ? "Desafixe para apagar" : "Apagar (⌘⌫)")
+                    .help(item.pinned ? String(localized: "Desafixe para apagar") : String(localized: "Apagar (⌘⌫)"))
                 }
             }
             .font(.system(size: 11))
@@ -286,12 +286,12 @@ struct ClipRow: View {
     private var displayText: String {
         switch item.kind {
         case .image:
-            return "Imagem"
+            return String(localized: "Imagem")
         case .files:
             return PreviewText.visible(item.preview, limit: 400)
         case .text, .link:
             let shown = PreviewText.visible(item.preview.trimmingCharacters(in: .whitespacesAndNewlines), limit: 400)
-            return shown.isEmpty ? "(espaços em branco)" : shown
+            return shown.isEmpty ? String(localized: "(espaços em branco)") : shown
         }
     }
 
@@ -299,7 +299,7 @@ struct ClipRow: View {
         var parts: [String] = []
         if let app = item.sourceApp { parts.append(app) }
         if let detail = item.detail { parts.append(detail) }
-        if item.hasRichText { parts.append("com formatação") }
+        if item.hasRichText { parts.append(String(localized: "com formatação")) }
         parts.append(RelativeTime.string(for: item.date))
         return parts.joined(separator: " · ")
     }
@@ -368,14 +368,15 @@ enum Icons {
 enum RelativeTime {
     private static let formatter: RelativeDateTimeFormatter = {
         let f = RelativeDateTimeFormatter()
-        f.locale = Locale(identifier: "pt_BR")
+        // Mesmo idioma da interface do app (não necessariamente o da região).
+        f.locale = Locale(identifier: Bundle.main.preferredLocalizations.first ?? "pt-BR")
         f.unitsStyle = .short
         return f
     }()
 
     static func string(for date: Date) -> String {
         let seconds = Date().timeIntervalSince(date)
-        if seconds < 60 { return "agora" }
+        if seconds < 60 { return String(localized: "agora") }
         return formatter.localizedString(for: date, relativeTo: Date())
     }
 }

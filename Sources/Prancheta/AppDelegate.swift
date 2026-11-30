@@ -71,7 +71,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         if let problem = store.startupError {
             let alert = NSAlert()
-            alert.messageText = "O Prancheta não pode abrir"
+            alert.messageText = String(localized: "O Prancheta não pode abrir")
             alert.informativeText = problem
             NSApp.activate(ignoringOtherApps: true)
             alert.runModal()
@@ -104,8 +104,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
         if !codeIntact {
             let alert = NSAlert()
-            alert.messageText = "A assinatura do Prancheta não confere"
-            alert.informativeText = "Algum arquivo dentro do app foi alterado depois da assinatura. Colar sozinho fica desligado até você reinstalar o app."
+            alert.messageText = String(localized: "A assinatura do Prancheta não confere")
+            alert.informativeText = String(localized: "Algum arquivo dentro do app foi alterado depois da assinatura. Colar sozinho fica desligado até você reinstalar o app.")
             NSApp.activate(ignoringOtherApps: true)
             alert.runModal()
         } else if settings.autoPaste && !Accessibility.isTrusted && !settings.askedForTrust {
@@ -281,8 +281,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let option = settings.hotKey
         if !hotKey.register(option), showErrors {
             let alert = NSAlert()
-            alert.messageText = "Não deu para usar \(option.title)"
-            alert.informativeText = "Outro app já registrou essa combinação. Escolha outro atalho no menu do Prancheta."
+            alert.messageText = String(localized: "Não deu para usar \(option.title)")
+            alert.informativeText = String(localized: "Outro app já registrou essa combinação. Escolha outro atalho no menu do Prancheta.")
             NSApp.activate(ignoringOtherApps: true)
             alert.runModal()
         }
@@ -306,20 +306,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     func menuNeedsUpdate(_ menu: NSMenu) {
         menu.removeAllItems()
 
-        addItem(menu, "Abrir histórico (\(settings.hotKey.title))", #selector(openPanel))
+        addItem(menu, String(localized: "Abrir histórico (\(settings.hotKey.title))"), #selector(openPanel))
         let count = store.items.count
-        addNote(menu, count == 1 ? "1 item guardado" : "\(count) itens guardados")
-        if !codeIntact { addNote(menu, "⚠︎ Assinatura do app não confere: colar sozinho desligado") }
-        if store.diskError { addNote(menu, "⚠︎ Falha ao gravar no disco: parte do histórico só na memória") }
-        if monitor.accessDenied { addNote(menu, "⚠︎ Acesso à área de transferência negado nos Ajustes") }
-        if monitor.recentlyThrottled { addNote(menu, "⚠︎ Cópias demais em sequência: algumas ficaram de fora") }
+        addNote(menu, count == 1 ? String(localized: "1 item guardado") : String(localized: "\(count) itens guardados"))
+        if !codeIntact { addNote(menu, String(localized: "⚠︎ Assinatura do app não confere: colar sozinho desligado")) }
+        if store.diskError { addNote(menu, String(localized: "⚠︎ Falha ao gravar no disco: parte do histórico só na memória")) }
+        if monitor.accessDenied { addNote(menu, String(localized: "⚠︎ Acesso à área de transferência negado nos Ajustes")) }
+        if monitor.recentlyThrottled { addNote(menu, String(localized: "⚠︎ Cópias demais em sequência: algumas ficaram de fora")) }
         menu.addItem(.separator())
 
-        addItem(menu, "Colar automaticamente ao escolher", #selector(toggleAutoPaste)).state = settings.autoPaste ? .on : .off
-        addItem(menu, "Pausar captura", #selector(togglePause)).state = settings.paused ? .on : .off
-        addItem(menu, "Não gravar segredos em disco", #selector(toggleProtectSecrets)).state =
+        addItem(menu, String(localized: "Colar automaticamente ao escolher"), #selector(toggleAutoPaste)).state = settings.autoPaste ? .on : .off
+        addItem(menu, String(localized: "Pausar captura"), #selector(togglePause)).state = settings.paused ? .on : .off
+        addItem(menu, String(localized: "Não gravar segredos em disco"), #selector(toggleProtectSecrets)).state =
             settings.protectSecrets ? .on : .off
-        addItem(menu, "Guardar o que vem de outros aparelhos", #selector(toggleCaptureRemote)).state =
+        addItem(menu, String(localized: "Guardar o que vem de outros aparelhos"), #selector(toggleCaptureRemote)).state =
             settings.captureRemote ? .on : .off
 
         let hotKeyMenu = NSMenu()
@@ -328,30 +328,30 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             item.tag = index
             item.state = index == settings.hotKeyIndex ? .on : .off
         }
-        let hotKeyItem = NSMenuItem(title: "Atalho", action: nil, keyEquivalent: "")
+        let hotKeyItem = NSMenuItem(title: String(localized: "Atalho"), action: nil, keyEquivalent: "")
         hotKeyItem.submenu = hotKeyMenu
         menu.addItem(hotKeyItem)
 
         let limitMenu = NSMenu()
         for limit in Settings.limitOptions {
-            let item = addItem(limitMenu, "\(limit) itens", #selector(chooseLimit(_:)))
+            let item = addItem(limitMenu, String(localized: "\(limit) itens"), #selector(chooseLimit(_:)))
             item.tag = limit
             item.state = limit == settings.maxItems ? .on : .off
         }
-        let limitItem = NSMenuItem(title: "Guardar até", action: nil, keyEquivalent: "")
+        let limitItem = NSMenuItem(title: String(localized: "Guardar até"), action: nil, keyEquivalent: "")
         limitItem.submenu = limitMenu
         menu.addItem(limitItem)
 
-        addItem(menu, "Abrir ao iniciar sessão", #selector(toggleLaunchAtLogin)).state =
+        addItem(menu, String(localized: "Abrir ao iniciar sessão"), #selector(toggleLaunchAtLogin)).state =
             SMAppService.mainApp.status == .enabled ? .on : .off
 
         menu.addItem(.separator())
         if !Accessibility.isTrusted {
-            addItem(menu, "Permitir colar automaticamente…", #selector(requestTrustFromMenu))
+            addItem(menu, String(localized: "Permitir colar automaticamente…"), #selector(requestTrustFromMenu))
         }
-        addItem(menu, "Limpar histórico (mantém fixados)…", #selector(clearHistory))
+        addItem(menu, String(localized: "Limpar histórico (mantém fixados)…"), #selector(clearHistory))
         menu.addItem(.separator())
-        menu.addItem(NSMenuItem(title: "Sair do Prancheta", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
+        menu.addItem(NSMenuItem(title: String(localized: "Sair do Prancheta"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
     }
 
     @discardableResult
@@ -373,7 +373,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let alert = NSAlert()
         alert.messageText = title
         alert.informativeText = text
-        alert.addButton(withTitle: "Cancelar")
+        alert.addButton(withTitle: String(localized: "Cancelar"))
         alert.addButton(withTitle: action).hasDestructiveAction = true
         NSApp.activate(ignoringOtherApps: true)
         return alert.runModal() == .alertSecondButtonReturn
@@ -399,9 +399,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     @objc private func toggleProtectSecrets() {
         if settings.protectSecrets {
             guard confirm(
-                "Gravar segredos em disco?",
-                "Tokens, chaves e senhas copiados daqui em diante passam a ficar em texto puro no histórico, até saírem pelo limite.",
-                action: "Desligar proteção"
+                String(localized: "Gravar segredos em disco?"),
+                String(localized: "Tokens, chaves e senhas copiados daqui em diante passam a ficar em texto puro no histórico, até saírem pelo limite."),
+                action: String(localized: "Desligar proteção")
             ) else { return }
         }
         settings.protectSecrets.toggle()
@@ -422,9 +422,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let dropped = store.unpinnedCount - sender.tag
         if dropped > 0 {
             guard confirm(
-                "Guardar só \(sender.tag) itens?",
-                dropped == 1 ? "O item mais antigo sai do histórico agora." : "Os \(dropped) itens mais antigos saem do histórico agora.",
-                action: "Apagar e reduzir"
+                String(localized: "Guardar só \(sender.tag) itens?"),
+                dropped == 1 ? String(localized: "O item mais antigo sai do histórico agora.") : String(localized: "Os \(dropped) itens mais antigos saem do histórico agora."),
+                action: String(localized: "Apagar e reduzir")
             ) else { return }
         }
         settings.maxItems = sender.tag
@@ -441,8 +441,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             }
         } catch {
             let alert = NSAlert()
-            alert.messageText = "Não deu para alterar a abertura automática"
-            alert.informativeText = "\(error.localizedDescription)\n\nDá para fazer manualmente em Ajustes do Sistema > Geral > Itens de Início."
+            alert.messageText = String(localized: "Não deu para alterar a abertura automática")
+            alert.informativeText = error.localizedDescription + "\n\n" + String(localized: "Dá para fazer manualmente em Ajustes do Sistema > Geral > Itens de Início.")
             NSApp.activate(ignoringOtherApps: true)
             alert.runModal()
         }
@@ -456,9 +456,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let count = store.unpinnedCount
         guard count > 0 else { return }
         guard confirm(
-            "Limpar o histórico?",
-            count == 1 ? "1 item sai do histórico. Os fixados ficam." : "\(count) itens saem do histórico. Os fixados ficam.",
-            action: "Limpar"
+            String(localized: "Limpar o histórico?"),
+            count == 1 ? String(localized: "1 item sai do histórico. Os fixados ficam.") : String(localized: "\(count) itens saem do histórico. Os fixados ficam."),
+            action: String(localized: "Limpar")
         ) else { return }
         wipeSecretFromPasteboard()
         store.clearUnpinned()

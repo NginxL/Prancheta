@@ -180,15 +180,15 @@ enum Pasteboard {
             item.kind = .files
             item.filePaths = fileURLs.map(\.path)
             let names = fileURLs.prefix(20).map(\.lastPathComponent).joined(separator: ", ")
-            item.preview = fileURLs.count > 20 ? names + " e mais \(fileURLs.count - 20)" : names
+            item.preview = fileURLs.count > 20 ? String(localized: "\(names) e mais \(fileURLs.count - 20)") : names
             item.detail = fileURLs.count == 1
                 ? (fileURLs[0].deletingLastPathComponent().path as NSString).abbreviatingWithTildeInPath
-                : "\(fileURLs.count) arquivos"
+                : String(localized: "\(fileURLs.count) arquivos")
             item.hash = sha("files:" + fileURLs.map(\.path).joined(separator: "\n"))
             item.hasRichText = false
         } else if let imageData, trimmed.isEmpty || isLink(trimmed) {
             item.kind = .image
-            item.preview = "Imagem"
+            item.preview = String(localized: "Imagem")
             let info = imageInfo(imageData)
             if let size = info.size {
                 item.detail = "\(Int(size.width)) x \(Int(size.height))"
@@ -220,9 +220,9 @@ enum Pasteboard {
     static func textDetail(_ string: String, items: Int) -> String? {
         let (lines, chars) = measure(string)
         var parts: [String] = []
-        if lines > 1 { parts.append("\(lines) linhas") }
-        if chars > 400 { parts.append("\(chars.formatted(.number.locale(Locale(identifier: "pt_BR")))) caracteres") }
-        if items > 1 { parts.append("\(items) itens") }
+        if lines > 1 { parts.append(String(localized: "\(lines) linhas")) }
+        if chars > 400 { parts.append(String(localized: "\(chars.formatted()) caracteres")) }
+        if items > 1 { parts.append(String(localized: "\(items) itens")) }
         return parts.isEmpty ? nil : parts.joined(separator: " · ")
     }
 

@@ -1,59 +1,60 @@
-# Segurança
+# Security
 
-## Versão suportada
+**English** · [Português](SECURITY.pt-BR.md)
 
-A branch `main` e a release mais recente. A release é compilada pelo GitHub
-Actions a partir da tag, com o mesmo `build.sh`, e sai com um atestado de
-origem assinado (`gh attestation verify`) e o SHA-256 do arquivo. Quem
-preferir pode compilar na própria máquina.
+## Supported versions
 
-## Como reportar uma vulnerabilidade
+The `main` branch and the latest release. Releases are built by GitHub Actions
+from the tag, with the same `build.sh`, and ship with a signed provenance
+attestation (`gh attestation verify`) and the file's SHA-256. You can also
+build it on your own machine.
 
-Use o reporte privado do GitHub: aba **Security** do repositório, botão
-**Report a vulnerability**. Não abra issue pública para falha de segurança.
+## Reporting a vulnerability
 
-## Modelo de ameaça
+Use GitHub's private reporting: the repository's **Security** tab, **Report a
+vulnerability** button. Please don't open a public issue for a security flaw.
 
-Um histórico da área de transferência junta num lugar só o que passou por ela:
-senhas, tokens, dados pessoais. O Prancheta tenta reduzir quanto disso fica
-guardado e por quanto tempo, sem depender de rede.
+## Threat model
 
-O que ele protege:
+A clipboard history gathers in one place everything that went through the
+clipboard: passwords, tokens, personal data. Prancheta tries to reduce how much
+of that is kept and for how long, without relying on the network.
 
-- **Outros usuários do mesmo Mac**: a pasta de dados é 700 e os arquivos 600,
-  e a pasta não pode ser link simbólico nem pertencer a outro usuário.
-- **Cópias para fora da máquina**: o histórico fica fora do backup do Time
-  Machine, e segredos devolvidos à área de transferência não vão para o
-  Universal Clipboard. O que chega de outros aparelhos não é guardado (a menos
-  que você ligue a opção).
-- **Segredos em disco**: credenciais reconhecidas e o que vem de gerenciadores
-  de senha não são gravados; segredos expiram em 15min e somem ao bloquear a
-  tela.
-- **Injeção de código no processo com Acessibilidade**: hardened runtime,
-  conferência da própria assinatura na abertura e permissão presa ao CDHash
-  de cada build.
-- **Colagem indevida**: o ⌘V automático só sai pelo atalho, para o app onde o
-  painel abriu, com o mesmo conteúdo escolhido; outro processo não consegue
-  abrir o painel em segundo plano.
-- **Conteúdo hostil copiado**: regex do detector com custo linear, imagens só
-  em PNG, JPEG e TIFF comum, limites de tamanho e de ritmo, leitura fora da
-  thread principal.
+What it protects against:
 
-O que ele não protege:
+- **Other users on the same Mac**: the data folder is 700 and the files 600,
+  and the folder can't be a symbolic link or belong to another user.
+- **Copies leaving the machine**: the history is excluded from Time Machine
+  backups, and secrets put back on the clipboard don't go to Universal
+  Clipboard. What arrives from other devices isn't stored (unless you turn the
+  option on).
+- **Secrets on disk**: recognized credentials and anything from password
+  managers aren't stored; secrets expire after 15min and disappear when the
+  screen locks.
+- **Code injection into the process with Accessibility**: hardened runtime,
+  a signature self-check on launch and a permission tied to each build's
+  CDHash.
+- **Unwanted pastes**: the automatic ⌘V only happens through the shortcut,
+  into the app where the panel was opened, with the same content you picked;
+  other processes can't open the panel in the background.
+- **Hostile copied content**: detector regexes run in linear time, images are
+  only decoded if PNG, JPEG or plain TIFF, there are size and rate limits, and
+  reading happens off the main thread.
 
-- **Programa rodando com o seu usuário (ou como root)**: consegue ler a pasta
-  de dados, a área de transferência e a memória do app. O histórico não tem
-  criptografia própria; a proteção em repouso é a do FileVault.
-- **Segredo em formato que o detector não conhece**: frase-senha de palavras
-  comuns, senha curta, segredo dentro de imagem. Esses vão para o disco como
-  item comum.
-- **Captura de tela no macOS 15.4 ou mais novo**: o painel pede para ficar
-  fora de capturas, mas ScreenCaptureKit, espelhamento e AirPlay podem
-  mostrá-lo.
-- **Snapshots locais do APFS e backup de terceiros**: não respeitam a exclusão
-  do Time Machine, e apagar um item não é apagamento seguro.
-- **Extensões de gerenciador de senha no navegador**: não são reconhecidas
-  pelo app de origem.
-- **Notarização da Apple**: o app não tem Developer ID nem notarização. A
-  confiança no binário baixado vem do atestado de origem e do código aberto,
-  e a primeira abertura precisa ser liberada à mão.
+What it doesn't protect against:
+
+- **A program running as your user (or as root)**: it can read the data
+  folder, the clipboard and the app's memory. The history has no encryption of
+  its own; protection at rest is FileVault's.
+- **Secrets in a format the detector doesn't know**: passphrases made of
+  common words, short passwords, secrets inside images. Those go to disk as
+  regular items.
+- **Screen capture on macOS 15.4 and later**: the panel asks to stay out of
+  captures, but ScreenCaptureKit, mirroring and AirPlay may show it.
+- **Local APFS snapshots and third-party backups**: they don't honor the Time
+  Machine exclusion, and deleting an item isn't a secure erase.
+- **Password manager browser extensions**: they can't be recognized by source
+  app.
+- **Apple notarization**: the app has no Developer ID or notarization. Trust in
+  the downloaded binary comes from the provenance attestation and the open
+  source code, and the first launch has to be allowed manually.

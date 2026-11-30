@@ -55,21 +55,23 @@ jobs:
         run: |
           SUM="$(cut -d' ' -f1 SHA256SUMS.txt)"
           cat > notes.md <<EOF
-          App compilado pelo GitHub Actions a partir do commit ${GITHUB_SHA}.
+          Built by GitHub Actions from commit ${GITHUB_SHA}.
 
-          **Conferir antes de abrir**
+          **Verify before opening**
 
           \`\`\`bash
           gh attestation verify ${ZIP} --repo ${GITHUB_REPOSITORY}
-          shasum -a 256 ${ZIP}   # deve dar ${SUM}
+          shasum -a 256 ${ZIP}   # should print ${SUM}
           \`\`\`
 
-          **Abrir pela primeira vez**
+          **First launch**
 
-          O app é assinado localmente (ad-hoc, com hardened runtime), sem Developer ID
-          nem notarização da Apple. Depois de descompactar e mover para /Applications,
-          o macOS bloqueia a primeira abertura: vá em Ajustes do Sistema > Privacidade
-          e Segurança e clique em Abrir Mesmo Assim. Para colar sozinho, adicione o
-          Prancheta em Acessibilidade.
+          The app is signed locally (ad-hoc, with hardened runtime), without an Apple
+          Developer ID or notarization. After unzipping it and moving it to
+          /Applications, macOS blocks the first launch: go to System Settings >
+          Privacy & Security and click Open Anyway. To paste automatically, add
+          Prancheta under Accessibility.
+
+          The interface is in English and Portuguese, following your Mac's language.
           EOF
           gh release create "$TAG" "$ZIP" SHA256SUMS.txt --title "Prancheta $TAG" --notes-file notes.md --verify-tag

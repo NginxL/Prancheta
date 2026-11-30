@@ -1,208 +1,218 @@
 # Prancheta
 
-Histórico da área de transferência para macOS, no estilo do Windows + V. Fica
-na barra de menus, guarda tudo que você copia (texto, texto formatado, links,
-imagens e arquivos) e, com um atalho, abre um painel para escolher o que volta
-para a área de transferência e já colar onde o cursor está.
+**English** · [Português](README.pt-BR.md)
 
-## Como usar
+A privacy-first clipboard history for macOS, in the spirit of Windows + V. It
+lives in the menu bar, keeps everything you copy (text, rich text, links,
+images and files) and, with a shortcut, opens a panel where you pick what goes
+back to the clipboard and gets pasted right where your cursor is.
 
-| Tecla | O que faz |
+What sets it apart: **it recognizes passwords, tokens and keys and never
+writes them to disk.** They stay in memory only, masked, and expire on their
+own. ("Prancheta" is Portuguese for "clipboard".)
+
+## Usage
+
+| Key | What it does |
 | --- | --- |
-| ⇧⌘V | Abre/fecha o histórico (trocável no menu da barra) |
-| ↑ ↓, PgUp, PgDn | Navega na lista |
-| ↩ ou clique | Coloca o item na área de transferência e cola no app em uso |
-| ⇧↩ | Cola como texto puro (sem formatação; em arquivos, cola os caminhos entre aspas) |
-| ⌘1 a ⌘9 | Cola direto o item da posição |
-| ⌘P | Fixa/desafixa o item (fixados não saem com "Limpar histórico" nem pelo limite) |
-| ⌘⌫ | Apaga o item (fixado precisa ser desafixado antes; com texto na busca, apaga a busca) |
-| ⇥ | Alterna entre Todos e Fixados |
-| digitar | Busca no histórico (ignora maiúsculas e acentos) |
-| esc | Limpa a busca; com a busca vazia, fecha |
+| ⇧⌘V | Opens/closes the history (configurable in the menu bar) |
+| ↑ ↓, PgUp, PgDn | Moves through the list |
+| ↩ or click | Puts the item on the clipboard and pastes it into the current app |
+| ⇧↩ | Pastes as plain text (no formatting; for files, pastes the quoted paths) |
+| ⌘1 to ⌘9 | Pastes the item at that position |
+| ⌘P | Pins/unpins the item (pinned items survive "Clear History" and the limit) |
+| ⌘⌫ | Deletes the item (unpin first; with text in the search field, clears the search) |
+| ⇥ | Switches between All and Pinned |
+| typing | Searches the history (ignores case and accents) |
+| esc | Clears the search; with an empty search, closes the panel |
 
-A escolha pelo teclado vale ao soltar a tecla, e teclas e cliques nos
-primeiros 0.3s depois de abrir o painel são ignorados, para um ↩ que já vinha
-sendo digitado não escolher um item sozinho. O atalho e o ⌘V seguem o layout
-de teclado em uso (em Dvorak, por exemplo, a tecla física do V é outra).
+A keyboard pick happens when you release the key, and keys and clicks in the
+first 0.3s after the panel opens are ignored, so a ↩ you were already typing
+doesn't pick an item by accident. The shortcut and ⌘V follow your keyboard
+layout (on Dvorak, for example, the physical V key is a different one).
 
-Abrir o app de novo (Spotlight, Launchpad, Finder) também mostra o painel. Por
-esse caminho o item escolhido só vai para a área de transferência, sem colar
-sozinho: o ⌘V automático fica para o atalho.
+The interface is available in English and Portuguese, following your Mac's
+language.
 
-No menu da barra dá para pausar a captura, ligar ou desligar a proteção de
-segredos, guardar ou não o que vem de outros aparelhos, trocar o atalho (⇧⌘V,
-⌥⌘V, ⌃⌘V, ⌃⌥V), escolher quantos itens guardar (25, 50, 100 ou 200), ligar a
-abertura junto com o login e limpar o histórico. Limpar, reduzir o limite e
-desligar a proteção pedem confirmação.
+Opening the app again (Spotlight, Launchpad, Finder) also shows the panel. In
+that case the chosen item only goes to the clipboard, without pasting: the
+automatic ⌘V is reserved for the shortcut.
 
-## Segredos
+From the menu bar you can pause capture, turn secret protection on or off,
+save or skip items from other devices, change the shortcut (⇧⌘V, ⌥⌘V, ⌃⌘V,
+⌃⌥V), choose how many items to keep (25, 50, 100 or 200), open at login and
+clear the history. Clearing, lowering the limit and turning off protection ask
+for confirmation.
 
-Quando o texto copiado parece uma credencial, o Prancheta guarda o item **só
-na memória**: ele não vai para o disco, aparece no painel com um ícone de
-chave e o conteúdo mascarado (só o prefixo de formatos conhecidos, como
-`ghp_••••••••`, ou nada), com o tipo e o tamanho no detalhe, e não pode ser
-fixado. O detector olha todos os itens da cópia e todas as representações
-(texto, HTML, RTF, URL), não só o texto principal.
+## Secrets
 
-Segredos somem do histórico 15min depois de copiados, ao bloquear a tela, ao
-pôr o Mac para dormir e quando o app fecha. Ao ser colado de volta, o segredo
-vai marcado como confidencial (para outros gerenciadores de histórico não
-guardarem), fica só neste Mac (fora do Universal Clipboard) e sai da área de
-transferência depois de 60s, se ninguém tiver copiado outra coisa.
+When copied text looks like a credential, Prancheta keeps the item **in memory
+only**: it never goes to disk, shows up in the panel with a key icon and masked
+content (only the prefix of well-known formats, like `ghp_••••••••`, or
+nothing at all), with its type and size in the details, and it can't be
+pinned. The detector looks at every item in the copy and every representation
+(text, HTML, RTF, URL), not just the main text.
 
-São reconhecidos:
+Secrets disappear from the history 15min after being copied, when the screen
+locks, when the Mac goes to sleep and when the app quits. When pasted back, a
+secret is marked as concealed (so other clipboard managers don't store it),
+stays on this Mac only (out of Universal Clipboard) and is cleared from the
+clipboard after 60s, unless something else was copied in the meantime.
 
-- chaves privadas: PEM e OpenSSH, PuTTY, SSH2, OpenVPN, age e PEM em base64
-  (como o `client-key-data` do kubeconfig);
-- tokens e chaves com formato próprio: AWS, GitHub, GitLab, Slack, Google,
+It recognizes:
+
+- private keys: PEM and OpenSSH, PuTTY, SSH2, OpenVPN, age and base64 PEM
+  (like a kubeconfig's `client-key-data`);
+- tokens and keys with their own format: AWS, GitHub, GitLab, Slack, Google,
   Stripe, npm, Vault, Rancher, Azure, Docker, Grafana, Atlassian, Sentry,
-  chaves `sk-...`, JWTs e webhooks (Slack, Teams, Discord, Telegram);
-- cabeçalhos `Authorization` e `Cookie`, URLs com usuário e senha
-  (`postgres://app:senha@host`), URLs assinadas e strings de conexão Oracle;
-- atribuições em configuração (`.env`, YAML, JSON, XML, `name`/`value` do
-  Kubernetes, `setPassword("...")`);
-- senhas em linha de comando (`mysql -p...`, `curl -u usuario:senha`,
-  `sshpass -p`, `docker login -p`, `--password ...`, entre outros);
-- números de cartão (conferindo o dígito verificador);
-- valores soltos com cara de credencial: texto gerado ao acaso, senhas no
-  estilo `Empresa@2026` e sequências hexadecimais de 32 dígitos ou mais.
+  `sk-...` keys, JWTs and webhooks (Slack, Teams, Discord, Telegram);
+- `Authorization` and `Cookie` headers, URLs with user and password
+  (`postgres://app:password@host`), signed URLs and Oracle connection strings;
+- config assignments (`.env`, YAML, JSON, XML, Kubernetes `name`/`value`,
+  `setPassword("...")`);
+- passwords on the command line (`mysql -p...`, `curl -u user:password`,
+  `sshpass -p`, `docker login -p`, `--password ...` and more);
+- card numbers (checking the Luhn digit);
+- standalone values that look like credentials: randomly generated text,
+  `Company@2026`-style passwords and hex strings of 32 digits or more.
 
-Hashes de commit e outros identificadores aleatórios têm a mesma cara de uma
-chave de API e também ficam só na memória: na dúvida, o Prancheta erra para
-o lado seguro. Mesmo assim a detecção é heurística, e frases-senha de
-palavras comuns ou senhas curtas passam como texto comum. Nesses casos use
-"Pausar captura" ou apague o item com ⌘⌫.
+Measured against a corpus of 370 credential formats with fake values, it
+catches 95% of them. Commit hashes and other random identifiers look exactly
+like an API key, so they also stay in memory only: when in doubt, Prancheta
+errs on the safe side. Detection is still heuristic, and passphrases made of
+common words or short passwords go through as regular text. For those, use
+"Pause Capture" or delete the item with ⌘⌫.
 
-Ao ligar a proteção (ou ao atualizar para uma versão com detector melhor), o
-texto inteiro do histórico já gravado é analisado e o que parecer segredo sai
-do disco. Itens fixados ficam como estão; ao desafixar, passam pela análise.
+When you turn protection on (or update to a version with a better detector),
+the full text of the history already on disk is analyzed, and anything that
+looks like a secret is removed from disk. Pinned items are left alone; once
+unpinned, they get analyzed too.
 
-O que é copiado de dentro de gerenciadores de senha não entra no histórico,
-mesmo que o app não marque o conteúdo como confidencial (a Apple não marca).
-Valem Senhas (inclusive o ícone na barra de menus), Acesso às Chaves, Ajustes
-do Sistema, 1Password, Bitwarden, KeePassXC, KeeWeb, LastPass, Dashlane,
-Enpass, Proton Pass, Keeper, Strongbox, NordPass e RoboForm. Como a área de
-transferência é lida a cada 0.4s, o que for copiado até 1.5s depois de sair
-de um deles também fica de fora. Extensões desses apps no navegador não são
-reconhecidas pelo app de origem: aí a proteção depende de a extensão marcar o
-conteúdo como confidencial ou do detector.
+Anything copied from a password manager stays out of the history, even when
+the app doesn't mark it as concealed (Apple's don't). This covers Passwords
+(including its menu bar icon), Keychain Access, System Settings, 1Password,
+Bitwarden, KeePassXC, KeeWeb, LastPass, Dashlane, Enpass, Proton Pass, Keeper,
+Strongbox, NordPass and RoboForm. Since the clipboard is read every 0.4s,
+anything copied up to 1.5s after leaving one of them is skipped too. Their
+browser extensions can't be recognized by source app: there, protection
+depends on the extension marking the content as concealed, or on the detector.
 
-## Outros aparelhos
+## Other devices
 
-O que você copia no iPhone, iPad ou em outro Mac chega aqui pelo Universal
-Clipboard e continua colável com ⌘V, mas não entra no histórico. Para guardar
-também esses itens, ligue "Guardar o que vem de outros aparelhos" no menu.
+What you copy on your iPhone, iPad or another Mac arrives here through
+Universal Clipboard and can still be pasted with ⌘V, but it doesn't go into
+the history. To keep those items too, turn on "Save Items From Other Devices"
+in the menu.
 
-## Permissão de Acessibilidade
+## Accessibility permission
 
-Para **colar sozinho** depois de escolher, o app simula um ⌘V, e o macOS só
-permite isso com a permissão de Acessibilidade (Ajustes do Sistema >
-Privacidade e Segurança > Acessibilidade). Ela deixa o app enviar teclas e ler
-a posição do cursor de texto nos outros apps, por isso é opcional: sem ela, o
-item escolhido só vai para a área de transferência e você cola com ⌘V, e o
-painel abre junto ao mouse em vez do cursor de texto.
+To **paste automatically** after you pick an item, the app sends a ⌘V, and
+macOS only allows that with the Accessibility permission (System Settings >
+Privacy & Security > Accessibility). It lets the app send keystrokes and read
+the text cursor position in other apps, which is why it's optional: without
+it, the chosen item only goes to the clipboard and you paste with ⌘V, and the
+panel opens next to the mouse instead of the text cursor.
 
-O ⌘V só é enviado se o foco de teclado voltou para o app onde o painel foi
-aberto, se a área de transferência ainda tem o item escolhido e depois que as
-teclas modificadoras são soltas. Ao abrir, o app confere a própria assinatura;
-se algum arquivo dentro dele tiver sido alterado, ele avisa e não cola
-sozinho.
+The ⌘V is only sent if keyboard focus is back in the app where the panel was
+opened, if the clipboard still holds the chosen item, and after modifier keys
+are released. On launch the app checks its own signature; if any file inside
+it was changed, it warns you and won't paste automatically.
 
-Como o app é assinado localmente (ad-hoc), a permissão fica presa à
-assinatura (CDHash) daquele build. O `./build.sh --install` zera a permissão
-antiga e mostra o CDHash do build novo. Antes de autorizar de novo, confira
-que é o mesmo do app instalado:
+Since the app is signed locally (ad-hoc), the permission is tied to that
+build's signature (CDHash). `./build.sh --install` resets the old permission
+and prints the new build's CDHash. Before granting it again, check that it
+matches the installed app:
 
 ```bash
 codesign -dvvv /Applications/Prancheta.app 2>&1 | grep CDHash
 ```
 
-Para revogar a permissão:
+To revoke the permission:
 
 ```bash
 tccutil reset Accessibility local.prancheta
 ```
 
-## Baixar
+## Download
 
-A versão pronta fica em [Releases](https://github.com/victorarthae/Prancheta/releases).
-Ela é compilada pelo GitHub Actions a partir do código público da tag e
-publicada com um atestado de origem assinado, que liga o arquivo àquele commit.
-Antes de abrir, confira (com o [GitHub CLI](https://cli.github.com)):
+The ready-made app is under [Releases](https://github.com/victorarthae/Prancheta/releases).
+It's built by GitHub Actions from the tag's public source code and published
+with a signed provenance attestation that ties the file to that commit.
+Before opening it, verify it (with the [GitHub CLI](https://cli.github.com)):
 
 ```bash
 gh attestation verify Prancheta-v1.0.0.zip --repo victorarthae/Prancheta
 shasum -a 256 -c SHA256SUMS.txt
 ```
 
-O app é assinado localmente (ad-hoc, com hardened runtime), sem Developer ID
-nem notarização da Apple. Depois de descompactar e mover para /Applications,
-o macOS bloqueia a primeira abertura: vá em Ajustes do Sistema > Privacidade e
-Segurança e clique em Abrir Mesmo Assim. Se preferir não liberar um app de
-fora, compile você mesmo, como abaixo.
+The app is signed locally (ad-hoc, with hardened runtime), without an Apple
+Developer ID or notarization. After unzipping it and moving it to
+/Applications, macOS blocks the first launch: go to System Settings > Privacy
+& Security and click Open Anyway. If you'd rather not allow an app from
+outside the App Store, build it yourself as shown below.
 
-## Compilar e instalar
+## Build and install
 
-Precisa só das Command Line Tools do Xcode (`xcode-select --install`).
+Only the Xcode Command Line Tools are needed (`xcode-select --install`).
 
 ```bash
-./build.sh            # gera build/Prancheta.app
-./build.sh --install  # gera, copia para /Applications e abre
-swift test            # testes do detector, da leitura e do índice
+./build.sh            # builds build/Prancheta.app
+./build.sh --install  # builds, copies to /Applications and opens it
+swift test            # tests for the detector, reading and the index
 ```
 
-O `build.sh` compila em release, tira rpaths e símbolos de depuração, assina
-com hardened runtime, confere a assinatura e recusa rodar como root. Leia o
-diff antes de recompilar código que não é seu: o build novo é o que vai
-receber a permissão de Acessibilidade.
+`build.sh` compiles in release mode, strips rpaths and debug symbols, signs
+with hardened runtime, verifies the signature and refuses to run as root.
+Read the diff before rebuilding code that isn't yours: the new build is the
+one that will get the Accessibility permission.
 
-O build de depuração (`swift build`) aceita dois ganchos de teste que não
-existem no build de release: a variável `PRANCHETA_DATA_DIR` (caminho absoluto
-de uma pasta de dados separada) e `--snapshot /caminho/saida.png [--dark]
-[--wait segundos]`, que salva uma prévia do painel e encerra (com `--wait`,
-captura a área de transferência por esse tempo antes da prévia). Ele não tem
-hardened runtime e, rodado pelo terminal, herda as permissões do terminal:
-não dê Acessibilidade ao terminal para testar a colagem, use o build.sh.
+The debug build (`swift build`) accepts two test hooks that don't exist in the
+release build: the `PRANCHETA_DATA_DIR` variable (absolute path to a separate
+data folder) and `--snapshot /path/out.png [--dark] [--wait seconds]`, which
+saves a preview of the panel and quits (with `--wait`, it captures the
+clipboard for that long before the preview). It has no hardened runtime and,
+when run from the terminal, inherits the terminal's permissions: don't give
+Accessibility to the terminal to test pasting, use build.sh.
 
-## Privacidade e segurança
+## Privacy and security
 
-- O histórico fica só no seu Mac, em `~/Library/Application Support/Prancheta/`.
-  A pasta é acessível apenas pelo seu usuário (700, arquivos 600), não pode
-  ser link simbólico e fica fora do backup do Time Machine. Snapshots locais
-  do APFS e ferramentas de backup de terceiros não respeitam essa exclusão, e
-  apagar um item não é apagamento seguro.
-- O app não usa rede. O que volta para a área de transferência segue as
-  regras do macOS, inclusive o Universal Clipboard, exceto os segredos.
-- Itens marcados como confidenciais pelo app de origem (convenção
-  `org.nspasteboard.ConcealedType`, usada por gerenciadores de senha como
-  1Password e KeePassXC) **não** são gravados. Segredos reconhecidos ficam só
-  na memória (ver [Segredos](#segredos)).
-- O restante do histórico fica em disco sem criptografia própria (a proteção
-  é a do FileVault). Um programa rodando com o seu usuário consegue ler esses
-  arquivos. Para trocar o conteúdo de um item, ele teria de acertar o resumo
-  guardado na captura: o app confere cada item antes de colar e recusa o que
-  foi alterado.
-- O app pede ao sistema para deixar o painel fora de capturas e
-  compartilhamentos de tela. Do macOS 15.4 em diante, apps que usam
-  ScreenCaptureKit, espelhamento e AirPlay podem mostrar o painel mesmo
-  assim: não abra o histórico enquanto compartilha a tela.
-- Imagens copiadas só passam pelo decodificador do sistema (para miniatura e
-  dimensões) se forem PNG, JPEG ou TIFF comum. Outros formatos são guardados e
-  colados, sem miniatura.
-- Os itens não fixados ocupam no máximo 500MB; os mais antigos saem primeiro.
-  Um app que grava na área de transferência sem parar é freado: depois de 15
-  capturas seguidas, a captura para até a área ficar 3s sem mudar.
-- O app de origem mostrado é o que estava em primeiro plano na cópia (ou o
-  que o próprio app declara), não uma prova de quem copiou.
-- O app é assinado com hardened runtime, o que bloqueia injeção de
-  bibliotecas no processo que tem a permissão de Acessibilidade.
-- Se o índice do histórico sumir ou ficar ilegível, no todo ou em parte, o app
-  reconstrói a lista a partir dos itens em disco (os fixados voltam pelo
-  `pins.json`) e nunca apaga itens sem antes conseguir gravar o índice novo.
+- The history stays on your Mac only, in `~/Library/Application Support/Prancheta/`.
+  The folder is accessible only to your user (700, files 600), can't be a
+  symbolic link and is excluded from Time Machine backups. Local APFS
+  snapshots and third-party backup tools don't honor that exclusion, and
+  deleting an item isn't a secure erase.
+- The app makes no network connections. What goes back to the clipboard
+  follows macOS rules, including Universal Clipboard, except for secrets.
+- Items marked as concealed by the source app (the
+  `org.nspasteboard.ConcealedType` convention, used by password managers like
+  1Password and KeePassXC) are **not** stored. Recognized secrets stay in
+  memory only (see [Secrets](#secrets)).
+- The rest of the history is stored without its own encryption (protection at
+  rest is FileVault's). A program running as your user can read those files.
+  To swap an item's content, it would have to match the digest saved at
+  capture time: the app checks every item before pasting and refuses anything
+  that was changed.
+- The app asks the system to keep the panel out of screenshots and screen
+  sharing. On macOS 15.4 and later, apps using ScreenCaptureKit, mirroring and
+  AirPlay may still show it: don't open the history while sharing your screen.
+- Copied images only reach the system decoder (for thumbnails and dimensions)
+  if they're PNG, JPEG or plain TIFF. Other formats are stored and pasted,
+  without a thumbnail.
+- Unpinned items take up at most 500MB; the oldest go first. An app that
+  writes to the clipboard nonstop gets throttled: after 15 captures in a row,
+  capture stops until the clipboard stays unchanged for 3s.
+- The source app shown is the one in front when the copy happened (or the one
+  the app itself declares), not proof of who copied it.
+- The app is signed with hardened runtime, which blocks library injection into
+  the process that holds the Accessibility permission.
+- If the history index goes missing or becomes unreadable, in whole or in
+  part, the app rebuilds the list from the items on disk (pinned items come
+  back through `pins.json`) and never deletes items before it manages to
+  write the new index.
 
-Veja também o [SECURITY.md](SECURITY.md).
+See also [SECURITY.md](SECURITY.md).
 
-## Desinstalar
+## Uninstall
 
 ```bash
 pkill -x Prancheta
@@ -211,28 +221,29 @@ defaults delete local.prancheta
 tccutil reset Accessibility local.prancheta
 ```
 
-Se tiver ligado "Abrir ao iniciar sessão", desligue antes pelo menu (ou tire
-o item em Ajustes do Sistema > Geral > Itens de Início).
+If you turned on "Open at Login", turn it off in the menu first (or remove it
+in System Settings > General > Login Items).
 
-## Estrutura
+## Structure
 
 ```
 Sources/Prancheta/
-  AppDelegate.swift       ponto de entrada, menu da barra, escolha de item
-  ClipboardMonitor.swift  observa a área de transferência (changeCount)
-  Pasteboard.swift        lê/grava o NSPasteboard, classifica e gera miniaturas
-  HistoryStore.swift      histórico em memória e persistência em disco
-  PanelController.swift   painel flutuante, posição e atalhos de teclado
-  HistoryView.swift       interface em SwiftUI
-  HotKey.swift            atalho global (Carbon)
-  Accessibility.swift     ⌘V simulado, cursor de texto e layout de teclado
-  SecretDetector.swift    reconhece credenciais e mascara a prévia
-  Settings.swift          preferências
-Tests/PranchetaTests/     testes (swift test)
-scripts/make-icon.swift   gera o ícone
-build.sh                  compila, assina e monta o .app
+  AppDelegate.swift       entry point, menu bar, item picking
+  ClipboardMonitor.swift  watches the clipboard (changeCount)
+  Pasteboard.swift        reads/writes NSPasteboard, classifies, makes thumbnails
+  HistoryStore.swift      in-memory history and disk persistence
+  PanelController.swift   floating panel, position and keyboard shortcuts
+  HistoryView.swift       SwiftUI interface
+  HotKey.swift            global shortcut (Carbon)
+  Accessibility.swift     simulated ⌘V, text cursor and keyboard layout
+  SecretDetector.swift    recognizes credentials and masks the preview
+  Settings.swift          preferences
+Resources/                Info.plist and translations (en.lproj, pt-BR.lproj)
+Tests/PranchetaTests/     tests (swift test)
+scripts/make-icon.swift   generates the icon
+build.sh                  builds, signs and assembles the .app
 ```
 
-## Licença
+## License
 
 [MIT](LICENSE).

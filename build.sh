@@ -40,6 +40,8 @@ cp "$BIN_DIR/$APP_NAME" "$BIN"
 cp Resources/Info.plist "$OUT/Contents/Info.plist"
 cp build/AppIcon.icns "$OUT/Contents/Resources/AppIcon.icns"
 cp LICENSE "$OUT/Contents/Resources/LICENSE"
+# Traduções da interface (inglês; o português é o texto do próprio código).
+cp -R Resources/*.lproj "$OUT/Contents/Resources/"
 
 # Sem rpaths (lugares de onde o binário aceitaria carregar bibliotecas) e sem
 # símbolos de depuração, que guardam caminhos desta máquina.
