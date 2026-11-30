@@ -1,0 +1,9 @@
+# Artefatos de build (binários, ícone gerado, caminhos desta máquina)
+.build/
+/build/
+.swiftpm/
+*.xcodeproj/
+xcuserdata/
+DerivedData/
+
+.DS_Store
