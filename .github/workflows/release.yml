@@ -1,0 +1,75 @@
+name: Release
+
+# Publica o app a cada tag v*. O binário é compilado aqui, a partir do código
+# público daquele commit, e sai com um atestado de origem assinado: quem baixa
+# confere com `gh attestation verify` que ele não foi montado em outra máquina.
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: macos-15
+    permissions:
+      contents: write       # criar a release
+      id-token: write       # assinar o atestado
+      attestations: write   # gravar o atestado
+    steps:
+      # Actions fixadas por commit, não por tag (tag pode ser movida).
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Testes
+        run: swift test
+
+      - name: Montar o app
+        run: ./build.sh
+
+      - name: Empacotar
+        id: pack
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          ZIP="Prancheta-${TAG}.zip"
+          ditto -c -k --keepParent build/Prancheta.app "$ZIP"
+          shasum -a 256 "$ZIP" > SHA256SUMS.txt
+          echo "zip=$ZIP" >> "$GITHUB_OUTPUT"
+          cat SHA256SUMS.txt
+          codesign -dvvv build/Prancheta.app 2>&1 | grep -E '^(CDHash|CodeDirectory)'
+
+      - name: Atestado de origem
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: ${{ steps.pack.outputs.zip }}
+
+      - name: Publicar a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          ZIP: ${{ steps.pack.outputs.zip }}
+        run: |
+          SUM="$(cut -d' ' -f1 SHA256SUMS.txt)"
+          cat > notes.md <<EOF
+          App compilado pelo GitHub Actions a partir do commit ${GITHUB_SHA}.
+
+          **Conferir antes de abrir**
+
+          \`\`\`bash
+          gh attestation verify ${ZIP} --repo ${GITHUB_REPOSITORY}
+          shasum -a 256 ${ZIP}   # deve dar ${SUM}
+          \`\`\`
+
+          **Abrir pela primeira vez**
+
+          O app é assinado localmente (ad-hoc, com hardened runtime), sem Developer ID
+          nem notarização da Apple. Depois de descompactar e mover para /Applications,
+          o macOS bloqueia a primeira abertura: vá em Ajustes do Sistema > Privacidade
+          e Segurança e clique em Abrir Mesmo Assim. Para colar sozinho, adicione o
+          Prancheta em Acessibilidade.
+          EOF
+          gh release create "$TAG" "$ZIP" SHA256SUMS.txt --title "Prancheta $TAG" --notes-file notes.md --verify-tag
