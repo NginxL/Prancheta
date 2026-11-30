@@ -141,7 +141,7 @@ with a signed provenance attestation that ties the file to that commit.
 Before opening it, verify it (with the [GitHub CLI](https://cli.github.com)):
 
 ```bash
-gh attestation verify Prancheta-v1.0.0.zip --repo victorarthae/Prancheta
+gh attestation verify Prancheta-v*.zip --repo victorarthae/Prancheta
 shasum -a 256 -c SHA256SUMS.txt
 ```
 
