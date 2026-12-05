@@ -2,6 +2,11 @@
 
 All notable changes to Prancheta. Versions follow [Semantic Versioning](https://semver.org).
 
+## Unreleased
+
+### Added
+- Detect BIP39 recovery phrases of 12, 15, 18, 21, or 24 English words separated by spaces or line breaks.
+
 ## [1.1.0] - 2026-11-30
 
 ### Added

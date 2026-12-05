@@ -212,6 +212,7 @@ enum SecretDetector {
             if found { return rule.name }
         }
         if isLongHex(sample) { return "sequência hexadecimal" }
+        if looksLikeRecoveryPhrase(sample) { return "frase de recuperação BIP39" }
         if looksLikeHumanPassword(sample) { return "senha" }
         return looksRandom(sample) ? "texto aleatório" : nil
     }
@@ -289,6 +290,13 @@ enum SecretDetector {
     }
 
     private static let userAtHost = try! NSRegularExpression(pattern: #"^[A-Za-z0-9_\-]{1,64}@[A-Za-z0-9\-]*[A-Za-z][A-Za-z0-9\-]*$"#)
+
+    /// Sequências BIP39 com 12, 15, 18, 21 ou 24 palavras em inglês.
+    static func looksLikeRecoveryPhrase(_ text: String) -> Bool {
+        let words = text.split(whereSeparator: \.isWhitespace)
+        guard [12, 15, 18, 21, 24].contains(words.count) else { return false }
+        return words.allSatisfy { BIP39Wordlist.all.contains(String($0)) }
+    }
 
     /// Senha escolhida por gente ("Empresa@2026", "Summer2026!Admin", "P@ssw0rd123!"):
     /// uma palavra só, com letra, dígito e um destes símbolos: ! @ $ % & *.

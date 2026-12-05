@@ -108,6 +108,7 @@
 "senha em comando" = "password in command";
 "número de cartão" = "card number";
 "senha em frase" = "password in text";
+"frase de recuperação BIP39" = "BIP39 recovery phrase";
 "sequência hexadecimal" = "hex string";
 "senha" = "password";
 "texto aleatório" = "random-looking text";

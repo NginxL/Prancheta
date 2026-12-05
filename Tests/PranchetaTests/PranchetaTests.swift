@@ -23,7 +23,7 @@ private func luhnCard(_ prefix: String) -> String {
 }
 
 struct DetectorTests {
-    @Test(arguments: [
+    private static let detectedSecrets: [String] = [
         "-----BEGIN " + "RSA PRIVATE KEY-----\r\nMIIEpAIBAAKCAQEA\r\n-----END RSA PRIVATE KEY-----",
         "AKIA" + rep("Q7", 8),
         "gh" + "p_" + rep("Ab1Cd2", 6),
@@ -39,12 +39,14 @@ struct DetectorTests {
         "_gitlab_session=" + rep("0123456789abcdef", 2),
         "login admin senha Abc12345",
         "setPassword(\"S3nh@Forte\")",
-    ])
+    ]
+
+    @Test(arguments: detectedSecrets)
     func reconheceSegredo(_ text: String) {
         #expect(SecretDetector.detect(text) != nil, "não marcou: \(text.prefix(40))")
     }
 
-    @Test(arguments: [
+    private static let ignoredTexts: [String] = [
         "getUserById2", "iPhone15ProMax", "OpenSSL3.0.13", "Base64UrlSafe", "Log4jConfig2",
         "35261112345678000199550010000012341000012345",   // chave de NF-e: só dígitos
         "7891234567895", "12.345.678/0001-90", "root@server01", "Build#1234-OK",
@@ -52,7 +54,9 @@ struct DetectorTests {
         "Dei uma olhada nos 3 horários e o deploy rodou automático.",
         "let password: String", "password = getPassword()", "token = self.token_value",
         "4111111111111111", "SELECT * FROM pedidos WHERE id = 12345;",
-    ])
+    ]
+
+    @Test(arguments: ignoredTexts)
     func ignoraTextoComum(_ text: String) {
         #expect(SecretDetector.detect(text) == nil, "marcou à toa: \(text)")
     }
